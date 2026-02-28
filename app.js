@@ -1,10 +1,16 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const { CosmosClient } = require('@azure/cosmos');
+require('dotenv').config();
 const app = express();
 const port = 3000;
 
-const connectionString = 'AccountEndpoint=https://itecgymsurveydb.documents.azure.com:443/;AccountKey=***REMOVED***;'; 
+const connectionString = process.env.COSMOS_CONNECTION_STRING;
+
+if (!connectionString) {
+  console.error("Error");
+  process.exit(1);  
+}
 const client = new CosmosClient(connectionString);
 const databaseId = 'surveyDB';
 const containerId = 'responses';
