@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <title>Chart 1</title>
+
+  <link href="/node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/sidebars.css" rel="stylesheet">
+
+  <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/sidebars.js"></script>
+
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+  <style>
+    body { background-color: #2b2f33; }
+  </style>
+</head>
+
+<body>
+<main class="d-flex">
+
+  <!-- SIDEBAR -->
+  <div class="flex-shrink-0 p-3 bg-dark" style="width: 280px;">
+    <span class="fs-4 text-light">Gym Survey</span>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li><a href="/" class="nav-link link-light">Home</a></li>
+      <li><a href="/survey" class="nav-link link-light">Survey</a></li>
+      <li><a href="/chart1" class="nav-link active">Chart 1</a></li>
+      <li><a href="/chart2" class="nav-link link-light">Chart 2</a></li>
+      <li><a href="/chart3" class="nav-link link-light">Chart 3</a></li>
+    </ul>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container-fluid p-5 text-light">
+    <div class="card bg-secondary shadow-lg">
+      <div class="card-header text-center">
+        <h3>Favorite Exercises Pie Chart</h3>
+      </div>
+      <div class="card-body">
+        <div id="chartdiv" style="width:100%; height:500px;"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+am5.ready(function() {
+  var root = am5.Root.new("chartdiv");
+  root.setThemes([am5themes_Animated.new(root)]);
+  var chart = root.container.children.push(
+    am5percent.PieChart.new(root, { layout: root.verticalLayout })
+  );
+  var series = chart.series.push(
+    am5percent.PieSeries.new(root, {
+      valueField: "value",
+      categoryField: "category"
+    })
+  );
+  series.data.setAll(<%- JSON.stringify(data) %>);
+});
+</script>
+
+</body>
+</html>

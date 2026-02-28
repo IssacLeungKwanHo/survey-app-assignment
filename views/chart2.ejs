@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Chart 2</title>
+
+  <link href="/node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/sidebars.css" rel="stylesheet">
+
+  <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/sidebars.js"></script>
+
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+  <style>
+    body { background-color: #2b2f33; }
+  </style>
+</head>
+
+<body>
+<main class="d-flex">
+
+  <div class="flex-shrink-0 p-3 bg-dark" style="width: 280px;">
+    <span class="fs-4 text-light">Gym Survey</span>
+    <hr>
+
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li><a href="/" class="nav-link link-light">Home</a></li>
+      <li><a href="/survey" class="nav-link link-light">Survey</a></li>
+      <li><a href="/chart1" class="nav-link link-light">Chart 1</a></li>
+      <li><a href="/chart2" class="nav-link active">Chart 2</a></li>
+      <li><a href="/chart3" class="nav-link link-light">Chart 3</a></li>
+    </ul>
+  </div>
+
+  <div class="container-fluid p-5 text-light">
+    <div class="card bg-secondary shadow-lg">
+      <div class="card-header text-center">
+        <h3>Average Weekly Gym Hours by Age Group</h3>
+      </div>
+
+      <div class="card-body">
+        <div id="chartdiv" style="width:100%; height:500px;"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+am5.ready(function() {
+
+  var root = am5.Root.new("chartdiv");
+
+  root.setThemes([
+    am5themes_Animated.new(root)
+  ]);
+
+  var chart = root.container.children.push(
+    am5xy.XYChart.new(root, {
+      panX: false,
+      panY: false
+    })
+  );
+
+  var xAxis = chart.xAxes.push(
+    am5xy.CategoryAxis.new(root, {
+      categoryField: "category",
+      renderer: am5xy.AxisRendererX.new(root, {})
+    })
+  );
+
+  var yAxis = chart.yAxes.push(
+    am5xy.ValueAxis.new(root, {
+      renderer: am5xy.AxisRendererY.new(root, {})
+    })
+  );
+
+  var series = chart.series.push(
+    am5xy.ColumnSeries.new(root, {
+      name: "Hours",
+      xAxis: xAxis,
+      yAxis: yAxis,
+      valueYField: "value",
+      categoryXField: "category"
+    })
+  );
+
+  var data = <%- JSON.stringify(data) %>;
+
+  xAxis.data.setAll(data);
+  series.data.setAll(data);
+
+  series.appear(1000);
+  chart.appear(1000, 100);
+
+});
+</script>
+
+</body>
+</html>

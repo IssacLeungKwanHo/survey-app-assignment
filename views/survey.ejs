@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Gym Survey</title>
+
+  <link href="/node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/sidebars.css" rel="stylesheet">
+  <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/sidebars.js"></script>
+
+  <style>
+    body {
+      background-color: #2b2f33;
+    }
+  </style>
+</head>
+
+<body>
+<main class="d-flex">
+
+  <!-- SIDEBAR -->
+  <div class="flex-shrink-0 p-3 bg-dark" style="width: 280px;">
+    <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-light text-decoration-none">
+      <span class="fs-4">Gym Survey</span>
+    </a>
+    <hr>
+
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <a href="/" class="nav-link link-light">Home</a>
+      </li>
+      <li>
+        <a href="/survey" class="nav-link active">Survey</a>
+      </li>
+      <li>
+        <a href="/chart1" class="nav-link link-light">Chart 1</a>
+      </li>
+      <li>
+        <a href="/chart2" class="nav-link link-light">Chart 2</a>
+      </li>
+      <li>
+        <a href="/chart3" class="nav-link link-light">Chart 3</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container-fluid p-5 text-light">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        <div class="card bg-secondary text-light shadow-lg">
+          <div class="card-header text-center">
+            <h3>Gym Exercise Preferences Survey</h3>
+          </div>
+
+          <div class="card-body">
+            <form action="/submit" method="POST">
+              <div class="mb-3">
+                <label class="form-label">Age Group:</label>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="ageGroup" id="under18" value="Under 18" required>
+                  <label class="form-check-label" for="under18">Under 18</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="ageGroup" id="18-25" value="18-25">
+                  <label class="form-check-label" for="18-25">18-25</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="ageGroup" id="26-35" value="26-35">
+                  <label class="form-check-label" for="26-35">26-35</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="ageGroup" id="36-50" value="36-50">
+                  <label class="form-check-label" for="36-50">36-50</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="ageGroup" id="over50" value="Over 50">
+                  <label class="form-check-label" for="over50">Over 50</label>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="gender" class="form-label">Gender:</label>
+                <select class="form-select" id="gender" name="gender" required>
+                  <option value="">Select...</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="favoriteExercise" class="form-label">Favorite Gym Equipment Exercise:</label>
+                <select class="form-select" id="favoriteExercise" name="favoriteExercise" required>
+                  <option value="">Select...</option>
+                  <option value="Chest Press">Chest Press</option>
+                  <option value="Lat Pulldown">Lat Pulldown</option>
+                  <option value="Seated Row">Seated Row</option>
+                  <option value="Back Extension">Back Extension</option>
+                  <option value="Shoulder Press">Shoulder Press</option>
+                  <option value="Dumbbell Lateral Raises">Dumbbell Lateral Raises</option>
+                  <option value="Cable Crunches">Cable Crunches</option>
+                  <option value="Bicep Curl">Bicep Curl</option>
+                  <option value="Tricep Extension">Tricep Extension</option>
+                  <option value="Leg Press">Leg Press</option>
+                  <option value="Leg Extension">Leg Extension</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="weeklyHours" class="form-label">Weekly Gym Hours:</label>
+                <input type="number" class="form-control" id="weeklyHours" name="weeklyHours" min="0" step="0.5" placeholder="e.g., 5.5" required>
+              </div>
+              <button type="submit" class="btn btn-light w-100 mt-3">
+                Submit Survey
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Chart 3</title>
+
+  <link href="/node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/sidebars.css" rel="stylesheet">
+
+  <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/sidebars.js"></script>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <style>
+    body { background-color: #2b2f33; }
+    .line { stroke: #4dabf7; stroke-width: 3; fill: none; }
+  </style>
+</head>
+
+<body>
+<main class="d-flex">
+
+  <div class="flex-shrink-0 p-3 bg-dark" style="width: 280px;">
+    <span class="fs-4 text-light">Gym Survey</span>
+    <hr>
+
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li><a href="/" class="nav-link link-light">Home</a></li>
+      <li><a href="/survey" class="nav-link link-light">Survey</a></li>
+      <li><a href="/chart1" class="nav-link link-light">Chart 1</a></li>
+      <li><a href="/chart2" class="nav-link link-light">Chart 2</a></li>
+      <li><a href="/chart3" class="nav-link active">Chart 3</a></li>
+    </ul>
+  </div>
+
+  <div class="container-fluid p-5 text-light">
+    <div class="card bg-secondary shadow-lg">
+      <div class="card-header text-center">
+        <h3>Average Weekly Gym Hours by Favorite Exercise</h3>
+      </div>
+
+      <div class="card-body">
+        <svg id="chart" width="100%" height="400"></svg>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+
+const data = <%- JSON.stringify(data) %>;
+
+const svg = d3.select("#chart");
+const width = svg.node().getBoundingClientRect().width;
+const height = 400;
+
+const margin = { top: 20, right: 30, bottom: 80, left: 50 };
+
+const x = d3.scaleBand()
+  .range([margin.left, width - margin.right])
+  .domain(data.map(d => d.exercise))
+  .padding(0.1);
+
+const y = d3.scaleLinear()
+  .range([height - margin.bottom, margin.top])
+  .domain([0, d3.max(data, d => d.value)]);
+
+svg.append("g")
+  .attr("transform", `translate(0, ${height - margin.bottom})`)
+  .call(d3.axisBottom(x))
+  .selectAll("text")
+  .attr("transform", "rotate(-40)")
+  .style("text-anchor", "end")
+  .style("fill", "white");
+
+svg.append("g")
+  .attr("transform", `translate(${margin.left}, 0)`)
+  .call(d3.axisLeft(y))
+  .selectAll("text")
+  .style("fill", "white");
+
+svg.append("path")
+  .datum(data)
+  .attr("class", "line")
+  .attr("d", d3.line()
+    .x(d => x(d.exercise) + x.bandwidth() / 2)
+    .y(d => y(d.value))
+  );
+
+</script>
+
+</body>
+</html>
